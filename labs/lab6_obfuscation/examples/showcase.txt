@@ -1,0 +1,45 @@
+Лабораторная №6. Обфускация программы ЭЦП RSA
+
+1. Лексическая обфускация. Сравните пробелы и запись чисел.
+  src/original/Rsa.kt
+   10  const val MAX_INPUT = 16 * 1024 * 1024
+  src/lexical/Rsa.kt
+    8  const val MAX_INPUT=0x10*0x400*0x400
+
+2. Идентификаторы. Обе операции по-прежнему вызывают одну функцию.
+  src/original/Rsa.kt
+  123  val signature = powMod(digest, key.d, key.publicKey.n, trace)
+  137  val recovered = powMod(signature, key.e, key.n, trace)
+  src/identifiers/Rsa.kt
+  123  val v09 = f02(v08, v20.d, v20.f27.n, v07)
+  137  val v10 = f02(v09, v20.e, v20.n, v07)
+
+3. Поток управления. Теперь следующий шаг выбирает диспетчер.
+  src/original/Arithmetic.kt
+   55  while (power != ZERO) {
+   56  if (power.testBit(0)) result = (result * factor).mod(modulus)
+   59  power = power.shiftRight(1)
+  src/flow/Arithmetic.kt
+   55  var dispatcher = 41
+   57  when (dispatcher) {
+   61  power = power.shiftRight(1)
+   65  12 -> dispatcher = if (power.testBit(0)) 57 else 26
+
+4. Все три преобразования вместе
+  src/lab6/Arithmetic.kt
+   45  var v00=0x29
+   47  when(v00){
+   55  0xc -> v00=if(v02.testBit(0x0))0x39 else 0x1a
+  src/lab6/Rsa.kt
+  105  val v09=f02(v08,v20.d,v20.f27.n,v07)
+  118  val v10=f02(v09,v20.e,v20.n,v07)
+
+5. Проверка ЭЦП. В каждой ячейке указан ответ и код завершения.
+Подписываем БГУИР при p = 17, q = 19, e = 43. Проверяем при n = 323.
+Сборка              Подпись   БГУИР, 206   БРУИР, 206   БГУИР, 207
+original              206/0      VALID/0    INVALID/1    INVALID/1
+lexical               206/0      VALID/0    INVALID/1    INVALID/1
+identifiers           206/0      VALID/0    INVALID/1    INVALID/1
+flow                  206/0      VALID/0    INVALID/1    INVALID/1
+lab6                  206/0      VALID/0    INVALID/1    INVALID/1
+Все 20 запусков дали ожидаемые ответы и коды.

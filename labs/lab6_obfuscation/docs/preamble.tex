@@ -1,0 +1,67 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}[Scale=0.88]
+\usepackage[russian]{babel}
+\usepackage{geometry}
+\geometry{left=25mm,right=15mm,top=20mm,bottom=20mm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{fvextra}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,topsep=4pt}
+\setlength{\emergencystretch}{2em}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,baselinestretch=1,breaklines=true,frame=single,framesep=3mm}
+\AtBeginEnvironment{tabularx}{\singlespacing}
+\AtBeginEnvironment{tabular}{\singlespacing}
+\newcommand{\heading}[1]{\section*{#1}}
+\newcommand{\subheading}[1]{\subsection*{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\authorblock}{%
+\hfill\begin{minipage}{0.57\textwidth}
+Выполнил:\\
+магистрант 2 курса магистратуры\\
+факультета компьютерных систем и сетей\\
+группы 556301\\[0.3em]
+\textbf{Шушкевич Дмитрий Витальевич}\\[1.2em]
+Проверил:\\
+доктор технических наук, профессор\\
+\textbf{Ярмолик Вячеслав Николаевич}
+\end{minipage}}
+\newcommand{\university}{%
+\begin{center}
+МИНИСТЕРСТВО ОБРАЗОВАНИЯ РЕСПУБЛИКИ БЕЛАРУСЬ\\[0.5em]
+Учреждение образования\\[0.5em]
+\textbf{«Белорусский государственный университет информатики и радиоэлектроники»}\\[2em]
+Факультет компьютерных систем и сетей\\[0.5em]
+Кафедра программного обеспечения информационных технологий
+\end{center}}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\labtitle}[2]{%
+\thispagestyle{empty}
+\university
+\vspace{3em}
+\begin{center}
+\textbf{#1}\\[0.6em]
+#2 №6\\[0.6em]
+по дисциплине\\[0.5em]
+\textbf{«Информационно-технические средства защиты авторского права»}\\[1.4em]
+\textbf{«Обфускация программы электронной цифровой подписи RSA»}
+\end{center}
+\vspace{3em}
+\authorblock
+\vfill
+\begin{center}Минск, 2026~г.\end{center}
+\newpage}
+\newcommand{\sources}{%
+\begin{enumerate}[label={[\arabic*]},itemsep=4pt]\raggedright
+\item Ярмолик С. В., Ярмолик В. Н. \textit{Криптография и охрана коммерческой информации}. Минск, БГУИР, 2010. Раздел 3.2.2, формула (3.2), лабораторная работа №3.
+\item \textit{Информационно-технические средства защиты авторского права}. Программа дисциплины, раздел 6. Презентация \path{ИТСЗАП_2022.pptx}, слайд 9.
+\item Collberg C., Thomborson C., Low D. \textit{A Taxonomy of Obfuscating Transformations}. Technical Report 148, University of Auckland, 1997. Раздел 5.5. \url{https://www.accessroot.com/yates/OBF/A4.pdf}
+\item \textit{Tigress. Flatten}. Описание диспетчеризации блоков через переключатель. \url{https://tigress.wtf/flatten.html}
+\end{enumerate}}

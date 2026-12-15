@@ -1,0 +1,6 @@
+original.jar создал учебную пару ключей. Файлы совпали с образцами.
+lab6.jar подписал файл. S=251. Подпись совпала с образцом.
+original.jar   message.txt   VALID   код 0
+original.jar   message_changed.txt   INVALID   код 1
+lab6.jar   message.txt   VALID   код 0
+lab6.jar   message_changed.txt   INVALID   код 1
