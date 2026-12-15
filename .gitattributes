@@ -19,3 +19,6 @@ labs/lab6_obfuscation/src/lexical/** linguist-generated
 labs/lab6_obfuscation/src/identifiers/** linguist-generated
 labs/lab6_obfuscation/src/flow/** linguist-generated
 labs/lab6_obfuscation/src/lab6/** linguist-generated
+
+# The Rabin exercise deliberately includes CRLF and trailing spaces.
+labs/lab2_rabin/examples/message.txt -whitespace
