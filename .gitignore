@@ -1,0 +1,30 @@
+# Local development
+.DS_Store
+.idea/
+.vscode/
+*.iml
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# JVM builds and delivery archives
+build/
+*.jar
+*.class
+*.zip
+
+# TeX intermediates
+*.aux
+*.out
+*.log
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Only the fixed, public teaching fixtures belong in Git.
+*.key
+!labs/lab3_rsa/examples/*.key
+!labs/lab6_obfuscation/examples/*.key
+*.pem

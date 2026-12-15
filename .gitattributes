@@ -1,0 +1,21 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.pdf binary
+*.doc binary
+*.docx binary
+*.pptx binary
+*.png binary
+*.bin binary
+
+# Message bytes and whitespace are part of the test data.
+**/examples/*.txt -text
+**/examples/*.key -text
+**/examples/*.sig -text
+**/examples/*.enc -text
+
+# The lab 6 generator recreates these variants from src/original.
+labs/lab6_obfuscation/src/lexical/** linguist-generated
+labs/lab6_obfuscation/src/identifiers/** linguist-generated
+labs/lab6_obfuscation/src/flow/** linguist-generated
+labs/lab6_obfuscation/src/lab6/** linguist-generated
