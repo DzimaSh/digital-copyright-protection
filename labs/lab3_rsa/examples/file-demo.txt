@@ -1,0 +1,10 @@
+$ keygen --p 17 --q 19 --e 43 --public-out public.key --private-out private.key
+Ключи созданы в новом временном каталоге.
+$ sign --private private.key --input message.txt --encoding bytes --output message.sig
+251
+$ verify --public public.key --input message.txt --signature-file message.sig
+VALID
+Код завершения: 0
+$ verify --public public.key --input message_changed.txt --signature-file message.sig
+INVALID
+Код завершения: 1
