@@ -1,0 +1,256 @@
+$ text_watermark capacity --input <output>/cover.txt
+Промежутков: 3127; сырых бит: 3127; сырых байт: 390
+Заголовок помещается: true; полезная ёмкость: 346 байт
+exit=0
+
+$ text_watermark embed --input <output>/cover.txt --message <output>/watermark.txt --output <output>/marked.txt
+Внедрено 176 байт; SHA-256: 253fb8169cbae8b2f0f832ba12f51e7317fff7cd24d5d9d7212abddcd0630201
+exit=0
+
+$ text_watermark extract --input <output>/marked.txt --output <output>/text_recovered.txt
+Извлечено 176 байт; SHA-256: 253fb8169cbae8b2f0f832ba12f51e7317fff7cd24d5d9d7212abddcd0630201
+exit=0
+
+$ text_watermark verify --input <output>/marked.txt --message <output>/watermark.txt
+MATCH
+exit=0
+
+$ text_watermark verify --input <output>/marked.txt --text Другой автор
+MISMATCH
+exit=1
+
+$ text_watermark extract --input <output>/normalized.txt --output <output>/should_not_exist.txt
+
+Ошибка: Водяной знак не найден или параметры извлечения неверны.
+exit=2
+
+$ image_bpcs sample --output <output>/cover.png
+Создана тестовая текстура 512×384.
+exit=0
+
+$ image_bpcs capacity --input <output>/cover.png
+Размер: 512×384; RGB-байт: 589824
+CGC-плоскостей: 4; порог: 0.3; минимум переходов: 34/112
+Блоков: 36864; пригодных: 36864; сырых бит: 2359296
+Заголовок помещается: true; полезная ёмкость: 290248 байт
+exit=0
+
+$ image_bpcs embed --input <output>/cover.png --message <output>/watermark.txt --output <output>/marked.png
+Внедрено 176 байт; блоков данных: 22; карты: 1; сопряжено: 0
+MSE: 0.00163100; PSNR: 76.0063 dB; максимальное изменение канала: 1; изменено пикселей: 962
+exit=0
+
+$ image_bpcs extract --input <output>/marked.png --output <output>/image_recovered.txt
+Извлечено 176 байт; SHA-256: 253fb8169cbae8b2f0f832ba12f51e7317fff7cd24d5d9d7212abddcd0630201
+exit=0
+
+$ image_bpcs verify --input <output>/marked.png --message <output>/watermark.txt
+MATCH
+exit=0
+
+$ image_bpcs verify --input <output>/marked.png --text Другой автор
+MISMATCH
+exit=1
+
+$ image_bpcs extract --input <output>/marked.png --planes 3 --output <output>/wrong_params.txt
+
+Ошибка: Параметры/версия заголовка не совпали.
+exit=2
+
+$ image_bpcs metrics --original <output>/cover.png --input <output>/marked.png
+MSE: 0.00163100; PSNR: 76.0063 dB; максимальное изменение канала: 1; изменено пикселей: 962
+exit=0
+
+$ image_bpcs capacity --input <output>/cover.png --planes 1 --threshold 0.3
+Размер: 512×384; RGB-байт: 589824
+CGC-плоскостей: 1; порог: 0.3; минимум переходов: 34/112
+Блоков: 9216; пригодных: 9216; сырых бит: 589824
+Заголовок помещается: true; полезная ёмкость: 72520 байт
+exit=0
+
+$ image_bpcs embed --input <output>/cover.png --message <output>/payload.bin --output <output>/sweep_p1_t30.png --planes 1 --threshold 0.3
+Внедрено 4096 байт; блоков данных: 512; карты: 9; сопряжено: 0
+MSE: 0.02862549; PSNR: 63.5633 dB; максимальное изменение канала: 1; изменено пикселей: 16884
+exit=0
+
+$ image_bpcs extract --input <output>/sweep_p1_t30.png --output <output>/sweep_p1_t30.bin --planes 1 --threshold 0.3
+Извлечено 4096 байт; SHA-256: f965b526538d757ca2d6114af6517c57cbcb3650b71d8cfb92046a04ef2f566b
+exit=0
+
+$ image_bpcs embed --input <output>/cover.png --message <output>/load.bin --output <output>/load.png --planes 1 --threshold 0.3
+Внедрено 65268 байт; блоков данных: 8159; карты: 130; сопряжено: 1
+MSE: 0.44924249; PSNR: 51.6060 dB; максимальное изменение канала: 1; изменено пикселей: 164574
+exit=0
+
+$ image_bpcs extract --input <output>/load.png --output <output>/load_recovered.bin --planes 1 --threshold 0.3
+Извлечено 65268 байт; SHA-256: 6b9a1edac829d66ca6893d13960de80da7681f8d04aa41354a294959be5fbd01
+exit=0
+
+$ image_bpcs capacity --input <output>/cover.png --planes 2 --threshold 0.3
+Размер: 512×384; RGB-байт: 589824
+CGC-плоскостей: 2; порог: 0.3; минимум переходов: 34/112
+Блоков: 18432; пригодных: 18432; сырых бит: 1179648
+Заголовок помещается: true; полезная ёмкость: 145096 байт
+exit=0
+
+$ image_bpcs embed --input <output>/cover.png --message <output>/payload.bin --output <output>/sweep_p2_t30.png --planes 2 --threshold 0.3
+Внедрено 4096 байт; блоков данных: 512; карты: 9; сопряжено: 0
+MSE: 0.02862210; PSNR: 63.5638 dB; максимальное изменение канала: 1; изменено пикселей: 16882
+exit=0
+
+$ image_bpcs extract --input <output>/sweep_p2_t30.png --output <output>/sweep_p2_t30.bin --planes 2 --threshold 0.3
+Извлечено 4096 байт; SHA-256: f965b526538d757ca2d6114af6517c57cbcb3650b71d8cfb92046a04ef2f566b
+exit=0
+
+$ image_bpcs embed --input <output>/cover.png --message <output>/load.bin --output <output>/load.png --planes 2 --threshold 0.3
+Внедрено 130586 байт; блоков данных: 16324; карты: 260; сопряжено: 1
+MSE: 2.09101020; PSNR: 44.9272 dB; максимальное изменение канала: 3; изменено пикселей: 191524
+exit=0
+
+$ image_bpcs extract --input <output>/load.png --output <output>/load_recovered.bin --planes 2 --threshold 0.3
+Извлечено 130586 байт; SHA-256: fcc75433a76718de3a0a893b1a815f993bb8e75c4500a14ba2874fa0a841f596
+exit=0
+
+$ image_bpcs capacity --input <output>/cover.png --planes 4 --threshold 0.2
+Размер: 512×384; RGB-байт: 589824
+CGC-плоскостей: 4; порог: 0.2; минимум переходов: 23/112
+Блоков: 36864; пригодных: 36864; сырых бит: 2359296
+Заголовок помещается: true; полезная ёмкость: 290248 байт
+exit=0
+
+$ image_bpcs embed --input <output>/cover.png --message <output>/payload.bin --output <output>/sweep_p4_t20.png --planes 4 --threshold 0.2
+Внедрено 4096 байт; блоков данных: 512; карты: 9; сопряжено: 0
+MSE: 0.02862549; PSNR: 63.5633 dB; максимальное изменение канала: 1; изменено пикселей: 16884
+exit=0
+
+$ image_bpcs extract --input <output>/sweep_p4_t20.png --output <output>/sweep_p4_t20.bin --planes 4 --threshold 0.2
+Извлечено 4096 байт; SHA-256: f965b526538d757ca2d6114af6517c57cbcb3650b71d8cfb92046a04ef2f566b
+exit=0
+
+$ image_bpcs embed --input <output>/cover.png --message <output>/load.bin --output <output>/load.png --planes 4 --threshold 0.2
+Внедрено 261223 байт; блоков данных: 32653; карты: 519; сопряжено: 0
+MSE: 38.57347107; PSNR: 32.2679 dB; максимальное изменение канала: 15; изменено пикселей: 196487
+exit=0
+
+$ image_bpcs extract --input <output>/load.png --output <output>/load_recovered.bin --planes 4 --threshold 0.2
+Извлечено 261223 байт; SHA-256: 3d088420970835d4cb05f66eb1fe43f462467ac3c6133831c76e809fef007872
+exit=0
+
+$ image_bpcs capacity --input <output>/cover.png --planes 4 --threshold 0.3
+Размер: 512×384; RGB-байт: 589824
+CGC-плоскостей: 4; порог: 0.3; минимум переходов: 34/112
+Блоков: 36864; пригодных: 36864; сырых бит: 2359296
+Заголовок помещается: true; полезная ёмкость: 290248 байт
+exit=0
+
+$ image_bpcs embed --input <output>/cover.png --message <output>/payload.bin --output <output>/sweep_p4_t30.png --planes 4 --threshold 0.3
+Внедрено 4096 байт; блоков данных: 512; карты: 9; сопряжено: 0
+MSE: 0.02862549; PSNR: 63.5633 dB; максимальное изменение канала: 1; изменено пикселей: 16884
+exit=0
+
+$ image_bpcs extract --input <output>/sweep_p4_t30.png --output <output>/sweep_p4_t30.bin --planes 4 --threshold 0.3
+Извлечено 4096 байт; SHA-256: f965b526538d757ca2d6114af6517c57cbcb3650b71d8cfb92046a04ef2f566b
+exit=0
+
+$ image_bpcs embed --input <output>/cover.png --message <output>/load.bin --output <output>/load.png --planes 4 --threshold 0.3
+Внедрено 261223 байт; блоков данных: 32653; карты: 519; сопряжено: 0
+MSE: 38.57349481; PSNR: 32.2679 dB; максимальное изменение канала: 15; изменено пикселей: 196487
+exit=0
+
+$ image_bpcs extract --input <output>/load.png --output <output>/load_recovered.bin --planes 4 --threshold 0.3
+Извлечено 261223 байт; SHA-256: 3d088420970835d4cb05f66eb1fe43f462467ac3c6133831c76e809fef007872
+exit=0
+
+$ image_bpcs capacity --input <output>/cover.png --planes 4 --threshold 0.4
+Размер: 512×384; RGB-байт: 589824
+CGC-плоскостей: 4; порог: 0.4; минимум переходов: 45/112
+Блоков: 36864; пригодных: 36333; сырых бит: 2325312
+Заголовок помещается: true; полезная ёмкость: 286064 байт
+exit=0
+
+$ image_bpcs embed --input <output>/cover.png --message <output>/payload.bin --output <output>/sweep_p4_t40.png --planes 4 --threshold 0.4
+Внедрено 4096 байт; блоков данных: 512; карты: 9; сопряжено: 0
+MSE: 0.02876960; PSNR: 63.5415 dB; максимальное изменение канала: 1; изменено пикселей: 16969
+exit=0
+
+$ image_bpcs extract --input <output>/sweep_p4_t40.png --output <output>/sweep_p4_t40.bin --planes 4 --threshold 0.4
+Извлечено 4096 байт; SHA-256: f965b526538d757ca2d6114af6517c57cbcb3650b71d8cfb92046a04ef2f566b
+exit=0
+
+$ image_bpcs embed --input <output>/cover.png --message <output>/load.bin --output <output>/load.png --planes 4 --threshold 0.4
+Внедрено 257457 байт; блоков данных: 32183; карты: 511; сопряжено: 1
+MSE: 33.66323513; PSNR: 32.8592 dB; максимальное изменение канала: 15; изменено пикселей: 196486
+exit=0
+
+$ image_bpcs extract --input <output>/load.png --output <output>/load_recovered.bin --planes 4 --threshold 0.4
+Извлечено 257457 байт; SHA-256: d6d3299317b2e9e18c5efc8e8df3ee0b2e2cbef1902050a4a05801b3a539f5a5
+exit=0
+
+$ image_bpcs capacity --input <output>/cover.png --planes 4 --threshold 0.5
+Размер: 512×384; RGB-байт: 589824
+CGC-плоскостей: 4; порог: 0.5; минимум переходов: 56/112
+Блоков: 36864; пригодных: 19763; сырых бит: 1264832
+Заголовок помещается: true; полезная ёмкость: 155576 байт
+exit=0
+
+$ image_bpcs embed --input <output>/cover.png --message <output>/payload.bin --output <output>/sweep_p4_t50.png --planes 4 --threshold 0.5
+Внедрено 4096 байт; блоков данных: 512; карты: 9; сопряжено: 0
+MSE: 0.02887302; PSNR: 63.5259 dB; максимальное изменение канала: 1; изменено пикселей: 17030
+exit=0
+
+$ image_bpcs extract --input <output>/sweep_p4_t50.png --output <output>/sweep_p4_t50.bin --planes 4 --threshold 0.5
+Извлечено 4096 байт; SHA-256: f965b526538d757ca2d6114af6517c57cbcb3650b71d8cfb92046a04ef2f566b
+exit=0
+
+$ image_bpcs embed --input <output>/cover.png --message <output>/load.bin --output <output>/load.png --planes 4 --threshold 0.5
+Внедрено 140018 байт; блоков данных: 17503; карты: 278; сопряжено: 1
+MSE: 19.38076613; PSNR: 35.2571 dB; максимальное изменение канала: 15; изменено пикселей: 189788
+exit=0
+
+$ image_bpcs extract --input <output>/load.png --output <output>/load_recovered.bin --planes 4 --threshold 0.5
+Извлечено 140018 байт; SHA-256: 1da8daa51d296c17ae1406c1b0e5db5622f00324756eee8f4f5d108f29009afd
+exit=0
+
+$ image_bpcs capacity --input <output>/cover.png --planes 8 --threshold 0.3
+Размер: 512×384; RGB-байт: 589824
+CGC-плоскостей: 8; порог: 0.3; минимум переходов: 34/112
+Блоков: 73728; пригодных: 36864; сырых бит: 2359296
+Заголовок помещается: true; полезная ёмкость: 290248 байт
+exit=0
+
+$ image_bpcs embed --input <output>/cover.png --message <output>/payload.bin --output <output>/sweep_p8_t30.png --planes 8 --threshold 0.3
+Внедрено 4096 байт; блоков данных: 512; карты: 9; сопряжено: 0
+MSE: 0.02862549; PSNR: 63.5633 dB; максимальное изменение канала: 1; изменено пикселей: 16884
+exit=0
+
+$ image_bpcs extract --input <output>/sweep_p8_t30.png --output <output>/sweep_p8_t30.bin --planes 8 --threshold 0.3
+Извлечено 4096 байт; SHA-256: f965b526538d757ca2d6114af6517c57cbcb3650b71d8cfb92046a04ef2f566b
+exit=0
+
+$ image_bpcs embed --input <output>/cover.png --message <output>/load.bin --output <output>/load.png --planes 8 --threshold 0.3
+Внедрено 261223 байт; блоков данных: 32653; карты: 519; сопряжено: 0
+MSE: 38.57347107; PSNR: 32.2679 dB; максимальное изменение канала: 15; изменено пикселей: 196487
+exit=0
+
+$ image_bpcs extract --input <output>/load.png --output <output>/load_recovered.bin --planes 8 --threshold 0.3
+Извлечено 261223 байт; SHA-256: 3d088420970835d4cb05f66eb1fe43f462467ac3c6133831c76e809fef007872
+exit=0
+
+$ text_watermark demo
+Промежутков: 1200; полезная ёмкость: 106 байт
+Знак: 30 байт; занято 592 промежутков
+Извлечено: Шушкевич Д. В., 2026
+Проверка автора: MATCH; слова сохранены: true
+SHA-256: a4815c4ca96dd3b58b5a7826340455576eda58d71de2344e508eeb1687379fe3
+exit=0
+
+$ image_bpcs demo
+Размер: 512×384; RGB-байт: 589824
+CGC-плоскостей: 4; порог: 0.3; минимум переходов: 34/112
+Блоков: 36864; пригодных: 36864; сырых бит: 2359296
+Заголовок помещается: true; полезная ёмкость: 290248 байт
+Знак: 30 байт; блоков данных: 4; карты: 1; сопряжено: 1
+Извлечено: Шушкевич Д. В., 2026; проверка автора: MATCH
+MSE: 0.00062222; PSNR: 80.1914 dB; максимальное изменение канала: 1; изменено пикселей: 367
+SHA-256: a4815c4ca96dd3b58b5a7826340455576eda58d71de2344e508eeb1687379fe3
+exit=0

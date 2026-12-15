@@ -1,0 +1,103 @@
+{
+  "payload_bytes": 176,
+  "payload_sha256": "253fb8169cbae8b2f0f832ba12f51e7317fff7cd24d5d9d7212abddcd0630201",
+  "text_capacity": 346,
+  "text_gaps": 3127,
+  "text_original_bytes": 53231,
+  "text_marked_bytes": 53980,
+  "image_capacity": 290248,
+  "image_metrics": "MSE: 0.00163100; PSNR: 76.0063 dB; максимальное изменение канала: 1; изменено пикселей: 962",
+  "sweep": [
+    {
+      "planes": 1,
+      "threshold": 0.3,
+      "eligible": 9216,
+      "capacity": 72520,
+      "mse": 0.02862549,
+      "psnr": 63.5633,
+      "max_delta": 1,
+      "load_bytes": 65268,
+      "load_mse": 0.44924249,
+      "load_psnr": 51.606,
+      "load_max_delta": 1
+    },
+    {
+      "planes": 2,
+      "threshold": 0.3,
+      "eligible": 18432,
+      "capacity": 145096,
+      "mse": 0.0286221,
+      "psnr": 63.5638,
+      "max_delta": 1,
+      "load_bytes": 130586,
+      "load_mse": 2.0910102,
+      "load_psnr": 44.9272,
+      "load_max_delta": 3
+    },
+    {
+      "planes": 4,
+      "threshold": 0.2,
+      "eligible": 36864,
+      "capacity": 290248,
+      "mse": 0.02862549,
+      "psnr": 63.5633,
+      "max_delta": 1,
+      "load_bytes": 261223,
+      "load_mse": 38.57347107,
+      "load_psnr": 32.2679,
+      "load_max_delta": 15
+    },
+    {
+      "planes": 4,
+      "threshold": 0.3,
+      "eligible": 36864,
+      "capacity": 290248,
+      "mse": 0.02862549,
+      "psnr": 63.5633,
+      "max_delta": 1,
+      "load_bytes": 261223,
+      "load_mse": 38.57349481,
+      "load_psnr": 32.2679,
+      "load_max_delta": 15
+    },
+    {
+      "planes": 4,
+      "threshold": 0.4,
+      "eligible": 36333,
+      "capacity": 286064,
+      "mse": 0.0287696,
+      "psnr": 63.5415,
+      "max_delta": 1,
+      "load_bytes": 257457,
+      "load_mse": 33.66323513,
+      "load_psnr": 32.8592,
+      "load_max_delta": 15
+    },
+    {
+      "planes": 4,
+      "threshold": 0.5,
+      "eligible": 19763,
+      "capacity": 155576,
+      "mse": 0.02887302,
+      "psnr": 63.5259,
+      "max_delta": 1,
+      "load_bytes": 140018,
+      "load_mse": 19.38076613,
+      "load_psnr": 35.2571,
+      "load_max_delta": 15
+    },
+    {
+      "planes": 8,
+      "threshold": 0.3,
+      "eligible": 36864,
+      "capacity": 290248,
+      "mse": 0.02862549,
+      "psnr": 63.5633,
+      "max_delta": 1,
+      "load_bytes": 261223,
+      "load_mse": 38.57347107,
+      "load_psnr": 32.2679,
+      "load_max_delta": 15
+    }
+  ]
+}
