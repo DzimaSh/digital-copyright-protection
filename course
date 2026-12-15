@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")" && pwd)"
+labs=(
+  lab1_transposition
+  lab2_rabin
+  lab3_rsa
+  lab4_steganography/text_watermark
+  lab4_steganography/image_bpcs
+  lab6_obfuscation
+)
+
+usage() {
+  cat <<'HELP'
+ИТСЗАП · БГУИР
+
+  ./course <1–6> [команда]     Меню или команда лабораторной
+  ./course 1 demo              Пример с пошаговым разбором
+  ./course 3 --help            Справка по командам RSA
+  ./course test [1–6]          Собрать и проверить все работы или одну
+
+  1  Шифры перестановки        4  Водяной знак в тексте
+  2  Криптосистема Рабина      5  Водяной знак в изображении
+  3  Подпись RSA               6  Обфускация программы RSA
+HELP
+}
+
+case "${1:-}" in
+  ''|-h|--help) usage ;;
+  test)
+    if [[ $# -eq 1 ]]; then
+      for i in "${!labs[@]}"; do
+        printf '\n── %d · %s ──\n' "$((i + 1))" "${labs[i]}"
+        "$root/labs/${labs[i]}/test.sh"
+      done
+    elif [[ $# -eq 2 && "$2" == [1-6] ]]; then
+      exec "$root/labs/${labs[$2-1]}/test.sh"
+    else
+      usage >&2
+      exit 2
+    fi
+    ;;
+  [1-6])
+    module="$root/labs/${labs[$1-1]}"
+    shift
+    exec "$module/run.sh" "$@"
+    ;;
+  *) usage >&2; exit 2 ;;
+esac
