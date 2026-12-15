@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="360" viewBox="0 0 1300 360" role="img" aria-labelledby="heading description">
+  <title id="heading">Защита авторского права · БГУИР</title>
+  <desc id="description">Шифр железнодорожной изгороди. Слово COPYRIGHT записано зигзагом на трёх строках. Чтение по строкам даёт CRTOYIHPG.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="0.5">
+      <stop stop-color="#0b1325"/>
+      <stop offset="1" stop-color="#111e36"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="35%" r="52%">
+      <stop stop-color="#244969" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#122038" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rail" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#61efd3"/>
+      <stop offset=".5" stop-color="#b3a5ff"/>
+      <stop offset="1" stop-color="#ffb57d"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#aac5ed" opacity=".16"/>
+    </pattern>
+  </defs>
+
+  <rect width="1300" height="360" rx="22" fill="url(#paper)"/>
+  <rect width="1300" height="360" rx="22" fill="url(#glow)"/>
+  <rect x="650" y="12" width="636" height="336" rx="16" fill="url(#grid)"/>
+
+  <g transform="translate(57 46)">
+    <path d="M0 25 10 0h8L8 25Z" fill="#61efd3"/>
+    <path d="M13 25 23 0h8L21 25Z" fill="#b3a5ff"/>
+    <path d="M26 25 36 0h8L34 25Z" fill="#ffb57d"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="121" y="67" font-size="21" font-weight="bold" letter-spacing="3" fill="#c6d6ed">БГУИР　/　ИТСЗАП　/　2026</text>
+    <g fill="#f3f7ff" font-weight="bold" letter-spacing="-2.5">
+      <text x="53" y="157" font-size="76">Защита</text>
+      <text x="53" y="232" font-size="67" textLength="545" lengthAdjust="spacingAndGlyphs">авторского права</text>
+    </g>
+    <text x="57" y="307" font-size="23" textLength="557" lengthAdjust="spacingAndGlyphs" fill="#bbcbe3">Криптография　·　Стеганография　·　Обфускация</text>
+  </g>
+
+  <g fill="none" stroke="#92accf" opacity=".5" stroke-dasharray="4 7" stroke-width="1.5">
+    <path d="M711 72H1254M711 152H1254M711 232H1254"/>
+  </g>
+  <path d="M740 72 860 232 980 72 1100 232 1220 72" fill="none" stroke="url(#rail)" stroke-width="4" stroke-linejoin="round"/>
+  <g font-family="Menlo, Consolas, monospace" text-anchor="middle">
+    <g font-size="17" fill="#92abc9" letter-spacing="1">
+      <text x="684" y="78">01</text>
+      <text x="684" y="158">02</text>
+      <text x="684" y="238">03</text>
+    </g>
+    <g fill="#61efd3">
+      <circle cx="740" cy="72" r="24"/>
+      <circle cx="980" cy="72" r="24"/>
+      <circle cx="1220" cy="72" r="24"/>
+    </g>
+    <g fill="#b3a5ff">
+      <circle cx="800" cy="152" r="24"/>
+      <circle cx="920" cy="152" r="24"/>
+      <circle cx="1040" cy="152" r="24"/>
+      <circle cx="1160" cy="152" r="24"/>
+    </g>
+    <g fill="#ffb57d">
+      <circle cx="860" cy="232" r="24"/>
+      <circle cx="1100" cy="232" r="24"/>
+    </g>
+    <g fill="#0b1325" font-size="27" font-weight="bold">
+      <text x="740" y="81">C</text>
+      <text x="800" y="161">O</text>
+      <text x="860" y="241">P</text>
+      <text x="920" y="161">Y</text>
+      <text x="980" y="81">R</text>
+      <text x="1040" y="161">I</text>
+      <text x="1100" y="241">G</text>
+      <text x="1160" y="161">H</text>
+      <text x="1220" y="81">T</text>
+    </g>
+    <g font-size="27" font-weight="bold" letter-spacing="8">
+      <text x="902" y="308" fill="#61efd3">CRT</text>
+      <text x="997" y="308" fill="#b3a5ff">OYIH</text>
+      <text x="1080" y="308" fill="#ffb57d">PG</text>
+    </g>
+  </g>
+</svg>
