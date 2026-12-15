@@ -1,0 +1,43 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}[Scale=0.88]
+\usepackage[russian]{babel}
+\usepackage{geometry}
+\geometry{left=25mm,right=15mm,top=20mm,bottom=20mm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{fvextra}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,topsep=4pt}
+\setlength{\emergencystretch}{2em}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,baselinestretch=1,breaklines=true,frame=single,framesep=3mm}
+\AtBeginEnvironment{tabularx}{\singlespacing}
+\AtBeginEnvironment{tabular}{\singlespacing}
+\newcommand{\heading}[1]{\section*{#1}}
+\newcommand{\subheading}[1]{\subsection*{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\authorblock}{%
+\hfill\begin{minipage}{0.57\textwidth}
+Выполнил:\\
+магистрант 2 курса магистратуры\\
+факультета компьютерных систем и сетей\\
+группы 556301\\[0.3em]
+\textbf{Шушкевич Дмитрий Витальевич}\\[1.2em]
+Проверил:\\
+доктор технических наук, профессор\\
+\textbf{Ярмолик Вячеслав Николаевич}
+\end{minipage}}
+\newcommand{\university}{%
+\begin{center}
+МИНИСТЕРСТВО ОБРАЗОВАНИЯ РЕСПУБЛИКИ БЕЛАРУСЬ\\[0.5em]
+Учреждение образования\\[0.5em]
+\textbf{«Белорусский государственный университет информатики и радиоэлектроники»}\\[2em]
+Факультет компьютерных систем и сетей\\[0.5em]
+Кафедра программного обеспечения информационных технологий
+\end{center}}
