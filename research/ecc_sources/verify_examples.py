@@ -147,14 +147,16 @@ result = {
     "limitations": "Fixed public test keys; toy arithmetic is variable-time; not a production DRM or HPKE implementation.",
 }
 path = Path(__file__).with_name("experiment_results.json")
+serialized = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
 if args.check:
     expected = json.loads(path.read_text(encoding="utf-8"))
     # Interpreter and library versions describe the run, not the numerical results.
     for field in ("python", "cryptography"):
         expected[field] = result[field]
-    if expected != result:
+    # Round-trip the computed point tuples to the same JSON arrays as the snapshot.
+    if expected != json.loads(serialized):
         raise SystemExit("Results differ from experiment_results.json")
 else:
-    path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(serialized, encoding="utf-8")
 print(json.dumps({"checks_passed": len(checks), "python": result["python"],
                   "cryptography": result["cryptography"], "toy": result["toy"]}, ensure_ascii=False, indent=2))

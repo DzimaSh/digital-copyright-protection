@@ -1,0 +1,65 @@
+name: Course checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  labs:
+    name: Kotlin labs and reference examples
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Kotlin 2.3.10
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o kotlin.zip https://github.com/JetBrains/kotlin/releases/download/v2.3.10/kotlin-compiler-2.3.10.zip
+          echo 'c8d546f9ff433b529fb0ad43feceb39831040cae2ca8d17e7df46364368c9a9e  kotlin.zip' | sha256sum --check
+          unzip -q kotlin.zip
+          echo "KOTLINC=$RUNNER_TEMP/kotlinc/bin/kotlinc" >> "$GITHUB_ENV"
+      - name: Build and test all six labs
+        run: ./course test
+      - name: Verify the examples and generated sources
+        run: |
+          test "$(./course 1 encrypt rail --rails 3 --text COPYRIGHT)" = CRTOYIHPG
+          ./course 2 decrypt --key labs/lab2_rabin/examples/key-demo.txt --input labs/lab2_rabin/examples/cipher-demo.txt | cmp - labs/lab2_rabin/examples/message.txt
+          ./labs/lab3_rsa/examples/reproduce.sh
+          ./labs/lab4_steganography/examples/reproduce.sh
+          ./labs/lab4_steganography/image_bpcs/examples/reproduce.sh
+          ./labs/lab6_obfuscation/examples/reproduce.sh
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: lab-jars
+          path: labs/**/build/*.jar
+          if-no-files-found: error
+          compression-level: 0
+
+  research:
+    name: Elliptic curve experiment
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r research/requirements.txt
+      - run: python research/ecc_sources/verify_examples.py --check
